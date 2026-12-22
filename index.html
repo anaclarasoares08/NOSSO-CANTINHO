@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Cantinho — Memórias, Músicas & Filmes</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond (serifada bem delicada), Sacramento (cursiva fina e romântica) e Quicksand (leve e arredondada) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Quicksand:wght@400;500;600&family=Sacramento&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        plum: '#2d1336',       /* Roxo profundo/ameixa escuro */
+                        plumLight: '#462152',  /* Roxo médio para detalhes */
+                        bubble: '#f5b8d0',     /* Rosa chiclete pastel */
+                        lilac: '#dcc4f0',      /* Lilás suave */
+                        berry: '#b53375',      /* Rosa vibrante/berry */
+                        cream: '#fdf6f9',      /* Fundo creme rosado */
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        script: ['"Sacramento"', 'cursive'],
+                        sans: ['"Quicksand"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Suavização de rolagem */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #2d1336;
+            color: #2d1336;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 400;
+            letter-spacing: 0.01em;
+            overflow-x: hidden;
+        }
+
+        /* Textura de listras verticais nas bordas laterais/fundo inspirada no design retrô */
+        .bg-stripes-frame {
+            background-color: #2d1336;
+            background-image: repeating-linear-gradient(
+                90deg,
+                #2d1336 0px,
+                #2d1336 52px,
+                #f5b8d0 52px,
+                #f5b8d0 66px,
+                #2d1336 66px,
+                #2d1336 118px,
+                #b53375 118px,
+                #b53375 126px
+            );
+        }
+
+        /* Textura de pontinhos (polka dots) delicados para o fundo creme */
+        .bg-polka {
+            background-color: #fdf6f9;
+            background-image: radial-gradient(rgba(181, 51, 117, 0.14) 1.5px, transparent 1.5px);
+            background-size: 22px 22px;
+        }
+
+        /* Textura de listras sutis no fundo rosa pastel do Hero */
+        .bg-hero-texture {
+            background-color: #f5b8d0;
+            background-image: repeating-linear-gradient(
+                -45deg,
+                rgba(255, 255, 255, 0.16) 0px,
+                rgba(255, 255, 255, 0.16) 10px,
+                transparent 10px,
+                transparent 24px
+            );
+        }
+
+        /* Textura sutil de pontinhos claros na seção escura de músicas */
+        .bg-dark-pattern {
+            background-color: #2d1336;
+            background-image: radial-gradient(rgba(220, 196, 240, 0.12) 1.5px, transparent 1.5px),
+                              radial-gradient(rgba(245, 184, 208, 0.08) 1.5px, transparent 1.5px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        /* Estilo de "sticker" com borda branca grossa e sombra suave */
+        .sticker {
+            filter: drop-shadow(0 0 0 #fff) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 8px 14px rgba(45, 19, 54, 0.22));
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .sticker:hover {
+            transform: scale(1.08) rotate(3deg);
+        }
+
+        /* Botões táteis em formato de pílula com sombra sólida suave */
+        .btn-tactile {
+            border: 2px solid #2d1336;
+            box-shadow: 0 4px 0 #2d1336;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease;
+        }
+        .btn-tactile:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #2d1336;
+        }
+        .btn-tactile:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #2d1336;
+        }
+
+        .btn-tactile-light {
+            border: 2px solid #f5b8d0;
+            box-shadow: 0 4px 0 #1a0920;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease;
+        }
+        .btn-tactile-light:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #1a0920;
+        }
+        .btn-tactile-light:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #1a0920;
+        }
+
+        /* Animação flutuante delicada para stickers */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(-4deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: floatSlow 4.5s ease-in-out infinite;
+        }
+
+        /* Efeito de cartão retrô com borda e sombra */
+        .retro-card {
+            border: 2px solid #2d1336;
+            box-shadow: 0 6px 0 rgba(45, 19, 54, 0.9);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .retro-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 0 rgba(45, 19, 54, 0.95);
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #2d1336;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f5b8d0;
+            border-radius: 999px;
+            border: 2px solid #2d1336;
+        }
+    </style>
+</head>
+<body class="bg-stripes-frame min-h-screen py-0 sm:py-6 px-0 sm:px-4 md:px-8">
+
+    <!-- Contêiner principal estilo "pôster/site retrô" centralizado -->
+    <div class="max-w-6xl mx-auto bg-cream sm:rounded-[2rem] overflow-hidden shadow-2xl border-0 sm:border-[3px] border-plum relative">
+
+        <!-- Faixa superior fofa (Announcement Bar) -->
+        <div class="bg-plum text-bubble text-center py-2 px-4 text-xs sm:text-sm font-medium tracking-wide flex items-center justify-center gap-2">
+            <span>✦</span>
+            <span>Um espacinho feito com muito amor para guardar tudo o que vivemos juntos</span>
+            <span>✦</span>
+        </div>
+
+        <!-- 1. Cabeçalho / Navegação -->
+        <header class="bg-cream border-b-2 border-plum/15 sticky top-0 z-40 backdrop-blur-md bg-cream/95">
+            <div class="px-5 sm:px-10 py-4 flex flex-wrap items-center justify-between gap-4">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2 group">
+                    <span class="font-script text-4xl sm:text-5xl text-plum group-hover:text-berry transition-colors leading-none">Nosso Cantinho</span>
+                    <svg class="w-5 h-5 text-berry fill-current group-hover:scale-125 transition-transform" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </a>
+
+                <!-- Links de navegação -->
+                <nav class="hidden md:flex items-center gap-7 font-semibold text-plum text-sm tracking-wide">
+                    <a href="#fotos" class="hover:text-berry transition-colors">Nossas Fotos</a>
+                    <a href="#musicas" class="hover:text-berry transition-colors">Músicas</a>
+                    <a href="#filmes" class="hover:text-berry transition-colors">Filmes & Séries</a>
+                </nav>
+
+                <!-- Botão de Destaque -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="openShareModal()" title="Compartilhar com seu amor" class="btn-tactile bg-lilac text-plum font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full flex items-center gap-1.5 cursor-pointer">
+                        <span>🔗</span>
+                        <span class="hidden sm:inline">Compartilhar</span>
+                    </button>
+                    <button onclick="openMenuModal()" class="btn-tactile bg-berry text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full flex items-center gap-2 cursor-pointer">
+                        <span>+ Nova Lembrança</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- 2. Seção Hero (Fundo Rosa Pastel com textura) -->
+        <section class="bg-hero-texture relative px-6 sm:px-12 py-14 sm:py-20 overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+                <!-- Coluna de Texto -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <span class="inline-block bg-cream/85 text-plum border-2 border-plum rounded-full px-4 py-1 text-xs font-medium uppercase tracking-widest mb-5 shadow-sm">
+                        ♥ Feito especialmente para você ♥
+                    </span>
+                    <h1 class="font-serif italic font-medium text-5xl sm:text-6xl md:text-7xl text-plum leading-[1.06] tracking-tight mb-5">
+                        Você, eu e <br class="hidden sm:block">
+                        <span class="text-berry">nossas memórias.</span>
+                    </h1>
+                    
+                    <!-- Dedicatória Editável -->
+                    <div class="relative inline-block max-w-xl bg-cream/70 backdrop-blur-sm border-2 border-plum/20 rounded-2xl p-4 mb-8">
+                        <p id="heroDedication" class="text-plum font-medium text-base sm:text-lg leading-relaxed">
+                            "Cada foto aqui é um abraço congelado no tempo, cada música tem o seu cheiro e cada filme é a desculpa perfeita para ficar juntinho."
+                        </p>
+                        <button onclick="editDedication()" title="Editar dedicatória" class="absolute -top-3 -right-3 bg-lilac border-2 border-plum text-plum rounded-full w-8 h-8 flex items-center justify-center text-xs hover:bg-bubble transition-colors shadow-sm cursor-pointer">
+                            ✎
+                        </button>
+                    </div>
+
+                    <!-- Botões de ação rápidos -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                        <button onclick="openPhotoModal()" class="btn-tactile bg-plum text-cream font-bold px-7 py-3.5 rounded-full text-sm sm:text-base flex items-center gap-2 cursor-pointer">
+                            <span>📸</span> Adicionar Foto
+                        </button>
+                        <button onclick="openMusicModal()" class="btn-tactile bg-cream text-plum font-bold px-7 py-3.5 rounded-full text-sm sm:text-base flex items-center gap-2 cursor-pointer">
+                            <span>🎵</span> Dedicar Música
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Coluna de Stickers/Ilustrações -->
+                <div class="lg:col-span-5 flex justify-center items-center relative min-h-[260px] sm:min-h-[320px]">
+                    <!-- Input de arquivo oculto para o upload na polaroid do Hero -->
+                    <input type="file" id="heroPolaroidInput" accept="image/*" class="hidden" onchange="handleHeroPolaroidUpload(event)">
+
+                    <!-- Sticker central de Polaroid interativa (clique para enviar foto) -->
+                    <div class="sticker bg-cream rounded-3xl p-4 border-2 border-plum rotate-[-4deg] w-60 sm:w-72 text-center animate-float relative group">
+                        <!-- Botão discreto para restaurar o coração padrão (aparece quando há foto salva) -->
+                        <button type="button" id="heroPolaroidResetBtn" onclick="event.stopPropagation(); resetHeroPolaroid();" title="Voltar para o coração padrão" class="hidden absolute -top-3 -left-3 z-20 w-8 h-8 rounded-full bg-cream border-2 border-plum text-plum text-xs font-bold items-center justify-center hover:bg-berry hover:text-white transition-colors shadow-md cursor-pointer">
+                            ↺
+                        </button>
+
+                        <!-- Área clicável da Polaroid -->
+                        <div onclick="document.getElementById('heroPolaroidInput').click()" title="Clique para escolher uma foto" class="relative bg-lilac/60 rounded-2xl h-44 sm:h-52 flex flex-col items-center justify-center border-2 border-dashed border-plum/40 overflow-hidden cursor-pointer">
+                            <!-- Placeholder padrão (coração) -->
+                            <div id="heroPolaroidPlaceholder" class="flex flex-col items-center justify-center p-4">
+                                <svg class="w-20 h-20 text-berry mb-1" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M50 82 C20 62 12 40 24 25 C34 12 48 22 50 32 C52 22 66 12 76 25 C88 40 80 62 50 82Z" fill="#f5b8d0" stroke="#2d1336"/>
+                                    <path d="M32 32 L38 26" stroke="#fff" stroke-width="2.5"/>
+                                    <path d="M50 32 C42 18 28 18 32 34" stroke="#b53375" fill="none"/>
+                                    <path d="M50 32 C58 18 72 18 68 34" stroke="#b53375" fill="none"/>
+                                </svg>
+                                <span class="font-script text-3xl text-plum leading-none">Sempre juntos</span>
+                                <span class="mt-2 inline-flex items-center gap-1 bg-cream/90 border border-plum/40 text-plum text-[11px] font-medium px-3 py-1 rounded-full">
+                                    📷 Escolher foto
+                                </span>
+                            </div>
+
+                            <!-- Imagem enviada pelo usuário -->
+                            <img id="heroPolaroidImage" src="" alt="Nossa foto especial" class="hidden w-full h-full object-cover">
+
+                            <!-- Botão flutuante sutil ao passar o mouse sobre a foto -->
+                            <div id="heroPolaroidHover" class="hidden group-hover:flex items-center justify-center absolute inset-0 bg-plum/35 backdrop-blur-[1px] transition-all">
+                                <span class="bg-cream border-2 border-plum text-plum text-xs font-medium px-3.5 py-1.5 rounded-full shadow-md flex items-center gap-1.5">
+                                    📷 Trocar foto
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Acento de coração delicado no canto da foto -->
+                        <div class="absolute bottom-12 right-6 bg-cream border border-plum/30 rounded-full w-8 h-8 flex items-center justify-center text-berry text-sm shadow-sm pointer-events-none">
+                            ♥
+                        </div>
+
+                        <p class="font-serif italic text-plum/85 text-base mt-3">Coleção de nós dois ✦</p>
+                    </div>
+
+                    <!-- Sticker Flutuante: Selo de Música -->
+                    <div class="sticker absolute -top-2 right-2 sm:right-6 bg-berry text-cream rounded-full w-20 h-20 flex flex-col items-center justify-center border-2 border-plum rotate-12 shadow-lg">
+                        <span class="text-2xl">🎶</span>
+                        <span class="text-[10px] font-medium uppercase tracking-wider">Playlist</span>
+                    </div>
+
+                    <!-- Sticker Flutuante: Ingresso de Cinema -->
+                    <div class="sticker absolute -bottom-2 left-2 sm:left-4 bg-lilac text-plum rounded-2xl px-4 py-2 border-2 border-plum -rotate-12 shadow-lg flex items-center gap-2">
+                        <span class="text-xl">🎬</span>
+                        <span class="font-script text-2xl leading-none">Cine a dois</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Divisor Ondulado / Escalopado em SVG (Hero -> Fotos) -->
+        <div class="w-full overflow-hidden leading-none bg-hero-texture -mt-1">
+            <svg viewBox="0 0 1200 60" preserveAspectRatio="none" class="w-full h-10 sm:h-14 fill-cream">
+                <path d="M0,30 Q30,60 60,30 T120,30 T180,30 T240,30 T300,30 T360,30 T420,30 T480,30 T540,30 T600,30 T660,30 T720,30 T780,30 T840,30 T900,30 T960,30 T1020,30 T1080,30 T1140,30 T1200,30 L1200,60 L0,60 Z"></path>
+            </svg>
+        </div>
+
+        <!-- 3. Seção de Fotos (Nossa Galeria) -->
+        <section id="fotos" class="bg-polka px-6 sm:px-12 py-16 relative">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="font-script text-3xl text-berry font-bold">Nossa Galeria</span>
+                <h2 class="font-serif italic font-bold text-4xl sm:text-5xl text-plum mt-1 mb-3">
+                    Momentos favoritos
+                </h2>
+                <p class="text-plum/75 text-sm sm:text-base mb-6">
+                    Clique em qualquer foto para abrir em tamanho maior e ler a dedicatória completa.
+                </p>
+                <button onclick="openPhotoModal()" class="btn-tactile bg-lilac text-plum font-bold text-sm px-6 py-2.5 rounded-full inline-flex items-center gap-2 cursor-pointer">
+                    <span>+</span> Adicionar nova foto
+                </button>
+            </div>
+
+            <!-- Grade de Fotos (3 colunas responsivas) -->
+            <div id="photosGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Preenchido via JavaScript -->
+            </div>
+        </section>
+
+        <!-- Divisor Ondulado (Fotos -> Músicas) -->
+        <div class="w-full overflow-hidden leading-none bg-polka -mb-1">
+            <svg viewBox="0 0 1200 60" preserveAspectRatio="none" class="w-full h-10 sm:h-14 fill-plum">
+                <path d="M0,25 C150,65 350,-15 600,25 C850,65 1050,-15 1200,25 L1200,60 L0,60 Z"></path>
+            </svg>
+        </div>
+
+        <!-- 4. Seção de Músicas Dedicadas (Contraste em Roxo Profundo) -->
+        <section id="musicas" class="bg-dark-pattern text-cream px-6 sm:px-12 py-16 sm:py-20 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <!-- Cabeçalho lateral inspirado no design de referência -->
+                <div class="lg:col-span-4 lg:sticky lg:top-28 text-center lg:text-left">
+                    <span class="inline-block bg-berry/30 border border-bubble/50 text-bubble rounded-full px-4 py-1 text-xs font-bold uppercase tracking-widest mb-4">
+                        ♫ Trilha Sonora
+                    </span>
+                    <h2 class="font-serif italic font-bold text-4xl sm:text-5xl text-cream leading-tight mb-4">
+                        Músicas que lembram <span class="text-bubble">você.</span>
+                    </h2>
+                    <p class="text-lilac/90 text-sm sm:text-base leading-relaxed mb-7">
+                        Toda vez que uma dessas toca, eu abro um sorriso bobo. Dedique uma nova canção para a nossa playlist!
+                    </p>
+                    <button onclick="openMusicModal()" class="btn-tactile-light bg-bubble text-plum font-bold px-6 py-3 rounded-full text-sm inline-flex items-center gap-2 cursor-pointer">
+                        <span>♪</span> Dedicar uma música
+                    </button>
+                </div>
+
+                <!-- Lista de Músicas estilo ingressos/etiquetas claras -->
+                <div id="musicList" class="lg:col-span-8 flex flex-col gap-5">
+                    <!-- Preenchido via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Divisor Escalopado (Músicas -> Filmes) -->
+        <div class="w-full overflow-hidden leading-none bg-dark-pattern -mt-1">
+            <svg viewBox="0 0 1200 60" preserveAspectRatio="none" class="w-full h-10 sm:h-14 fill-cream">
+                <path d="M0,30 Q30,0 60,30 T120,30 T180,30 T240,30 T300,30 T360,30 T420,30 T480,30 T540,30 T600,30 T660,30 T720,30 T780,30 T840,30 T900,30 T960,30 T1020,30 T1080,30 T1140,30 T1200,30 L1200,60 L0,60 Z"></path>
+            </svg>
+        </div>
+
+        <!-- 5. Seção de Filmes & Séries (Nossa Sessão) -->
+        <section id="filmes" class="bg-polka px-6 sm:px-12 py-16 relative">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="font-script text-3xl text-berry font-bold">Nossa Sessão</span>
+                    <h2 class="font-serif italic font-bold text-4xl sm:text-5xl text-plum mt-1">
+                        Filmes & Séries
+                    </h2>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <!-- Filtros rápidos -->
+                    <div class="inline-flex bg-white border-2 border-plum rounded-full p-1">
+                        <button onclick="setMovieFilter('all')" id="filter-all" class="px-4 py-1.5 rounded-full text-xs font-bold transition-colors bg-plum text-cream cursor-pointer">Todos</button>
+                        <button onclick="setMovieFilter('watchlist')" id="filter-watchlist" class="px-4 py-1.5 rounded-full text-xs font-bold transition-colors text-plum hover:bg-lilac/50 cursor-pointer">Quero assistir</button>
+                        <button onclick="setMovieFilter('watched')" id="filter-watched" class="px-4 py-1.5 rounded-full text-xs font-bold transition-colors text-plum hover:bg-lilac/50 cursor-pointer">Já vimos</button>
+                    </div>
+                    <button onclick="openMovieModal()" class="btn-tactile bg-berry text-white font-bold text-sm px-5 py-2.5 rounded-full cursor-pointer">
+                        + Adicionar Filme
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grade de Filmes -->
+            <div id="moviesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Preenchido via JavaScript -->
+            </div>
+        </section>
+
+        <!-- 6. Rodapé Fofo -->
+        <footer class="bg-bubble/60 border-t-2 border-plum px-6 py-10 text-center">
+            <div class="max-w-xl mx-auto">
+                <span class="font-script text-4xl text-plum font-bold">Nosso Cantinho</span>
+                <p class="text-plum/85 font-medium text-sm sm:text-base mt-2">
+                    Feito com todo o carinho do mundo para nós dois. Que a nossa galeria, playlist e listinha de filmes nunca parem de crescer!
+                </p>
+                <div class="flex items-center justify-center gap-3 mt-5 text-berry text-xl">
+                    <span>♥</span><span>✦</span><span>♥</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ================= MODAIS ================= -->
+
+    <!-- Modal de Escolha Rápida ("+ Nova Lembrança") -->
+    <div id="menuModal" class="fixed inset-0 z-50 bg-plum/70 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-cream border-[3px] border-plum rounded-3xl p-6 sm:p-8 max-w-sm w-full shadow-2xl relative text-center">
+            <button onclick="closeModal('menuModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full border-2 border-plum bg-bubble text-plum font-bold flex items-center justify-center hover:bg-berry hover:text-white transition-colors cursor-pointer">×</button>
+            <h3 class="font-serif italic font-bold text-3xl text-plum mb-2">O que vamos guardar?</h3>
+            <p class="text-sm text-plum/70 mb-6">Escolha o tipo de lembrança para adicionar ao nosso cantinho.</p>
+            <div class="flex flex-col gap-3">
+                <button onclick="closeModal('menuModal'); openPhotoModal();" class="btn-tactile bg-lilac text-plum font-bold py-3 rounded-full flex items-center justify-center gap-2 cursor-pointer">📸 Nova Foto</button>
+                <button onclick="closeModal('menuModal'); openMusicModal();" class="btn-tactile bg-bubble text-plum font-bold py-3 rounded-full flex items-center justify-center gap-2 cursor-pointer">🎵 Dedicar Música</button>
+                <button onclick="closeModal('menuModal'); openMovieModal();" class="btn-tactile bg-berry text-white font-bold py-3 rounded-full flex items-center justify-center gap-2 cursor-pointer">🎬 Adicionar Filme</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Adicionar Foto -->
+    <div id="photoModal" class="fixed inset-0 z-50 bg-plum/70 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-cream border-[3px] border-plum rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal('photoModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full border-2 border-plum bg-bubble text-plum font-bold flex items-center justify-center cursor-pointer">×</button>
+            <h3 class="font-serif italic font-bold text-3xl text-plum mb-5">Adicionar Foto 📸</h3>
+            
+            <form id="photoForm" onsubmit="savePhoto(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-plum mb-1">Enviar foto do celular/PC</label>
+                    <input type="file" id="photoFile" accept="image/*" class="w-full text-sm text-plum file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-2 file:border-plum file:text-xs file:font-bold file:bg-lilac file:text-plum hover:file:bg-bubble cursor-pointer">
+                </div>
+                <div class="text-center text-xs font-bold text-plum/50">— OU COLE UM LINK —</div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-plum mb-1">Link da imagem (URL)</label>
+                    <input type="url" id="photoUrl" placeholder="https://..." class="w-full px-4 py-2.5 rounded-2xl border-2 border-plum bg-white text-sm focus:outline-none focus:ring-2 focus:ring-berry">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-plum mb-1">Legenda / Dedicatória</label>
+                    <textarea id="photoCaption" required rows="2" placeholder="Escreva algo fofo sobre esse momento..." class="w-full px-4 py-2.5 rounded-2xl border-2 border-plum bg-white text-sm focus:outline-none focus:ring-2 focus:ring-berry"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-plum mb-1">Data</label>
+                    <input type="date" id="photoDate" required class="w-full px-4 py-2.5 rounded-2xl border-2 border-plum bg-white text-sm focus:outline-none focus:ring-2 focus:ring-berry">
+                </div>
+                <button type="submit" class="w-full btn-tactile bg-berry text-white font-bold py-3 rounded-full mt-2 cursor-pointer">Guardar na Galeria</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Lightbox de Foto -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 bg-plum/90 backdrop-blur-md hidden items-center justify-center p-4" onclick="if(event.target === this) closeModal('lightboxModal')">
+        <div class="bg-cream border-[3px] border-plum rounded-3xl p-4 sm:p-6 max-w-2xl w-full shadow-2xl relative">
+            <button onclick="closeModal('lightboxModal')" class="absolute -top-3 -right-3 w-10 h-10 rounded-full border-2 border-plum bg-bubble text-plum font-bold text-xl flex items-center justify-center shadow-md cursor-pointer">×</button>
+            <img id="lightboxImg" src="" alt="Foto ampliada" class="w-full max-h-[60vh] object-contain rounded-2xl bg-lilac/30 border-2 border-plum/15 mb-4">
+            <div class="text-center">
+                <p id="lightboxCaption" class="font-serif italic text-xl sm:text-2xl text-plum mb-1"></p>
+                <span id="lightboxDate" class="inline-block bg-lilac/60 text-plum text-xs font-bold px-3 py-1 rounded-full"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Dedicar Música -->
+    <div id="musicModal" class="fixed inset-0 z-50 bg-plum/70 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-cream border-[3px] border-plum rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal('musicModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full border-2 border-plum bg-bubble text-plum font-bold flex items-center justify-center cursor-pointer">×</button>
+            <h3 class="font-serif italic font-bold text-3xl text-plum mb-5">Dedicar Música 🎵</h3>
+            
+            <form id="musicForm" onsubmit="saveMusic(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-plum mb-1">Nome da música</label>
+                    <input type="text" id="musicTitle" required placeholder="Ex: Aliança" class="w-full px-4 py-2.5 rounded-2xl border-2 border-plum bg-white text-sm focus:outline-none focus:ring-2 focus:ring-berry">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-plum mb-1">Artista / Banda</label>
+                    <input type="text" id="musicArtist" required placeholder="Ex: Tribalistas" class="w-full px-4 py-2.5 rounded-2xl border-2 border-plum bg-white text-sm focus:outline-none focus:ring-2 focus:ring-berry">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-plum mb-1">Por que ela te lembra ele(a)?</label>
+                    <textarea id="musicNote" required rows="2" placeholder="Uma dedicatória especial..." class="w-full px-4 py-2.5 rounded-2xl border-2 border-plum bg-white text-sm focus:outline-none focus:ring-2 focus:ring-berry"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-plum mb-1">Link para ouvir (Spotify / YouTube) - opcional</label>
+                    <input type="url" id="musicLink" placeholder="https://open.spotify.com/..." class="w-full px-4 py-2.5 rounded-2xl border-2 border-plum bg-white text-sm focus:outline-none focus:ring-2 focus:ring-berry">
+                </div>
+                <button type="submit" class="w-full btn-tactile bg-berry text-white font-bold py-3 rounded-full mt-2 cursor-pointer">Adicionar à Playlist</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Adicionar Filme -->
+    <div id="movieModal" class="fixed inset-0 z-50 bg-plum/70 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-cream border-[3px] border-plum rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal('movieModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full border-2 border-plum bg-bubble text-plum font-bold flex items-center justify-center cursor-pointer">×</button>
+            <h3 class="font-serif italic font-bold text-3xl text-plum mb-5">Adicionar Filme 🎬</h3>
+            
+            <form id="movieForm" onsubmit="saveMovie(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-plum mb-1">Título</label>
+                    <input type="text" id="movieTitle" required placeholder="Ex: Questão de Tempo" class="w-full px-4 py-2.5 rounded-2xl border-2 border-plum bg-white text-sm focus:outline-none focus:ring-2 focus:ring-berry">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-plum mb-1">Gênero</label>
+                        <input type="text" id="movieGenre" required placeholder="Romance" class="w-full px-4 py-2.5 rounded-2xl border-2 border-plum bg-white text-sm focus:outline-none focus:ring-2 focus:ring-berry">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-plum mb-1">Ano</label>
+                        <input type="number" id="movieYear" required placeholder="2013" class="w-full px-4 py-2.5 rounded-2xl border-2 border-plum bg-white text-sm focus:outline-none focus:ring-2 focus:ring-berry">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-plum mb-1">Status</label>
+                        <select id="movieStatus" class="w-full px-4 py-2.5 rounded-2xl border-2 border-plum bg-white text-sm focus:outline-none focus:ring-2 focus:ring-berry">
+                            <option value="watchlist">Quero assistir</option>
+                            <option value="watched">Já vimos</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-plum mb-1">Nota (corações)</label>
+                        <select id="movieRating" class="w-full px-4 py-2.5 rounded-2xl border-2 border-plum bg-white text-sm focus:outline-none focus:ring-2 focus:ring-berry">
+                            <option value="5">5 ♥♥♥♥♥</option>
+                            <option value="4">4 ♥♥♥♥</option>
+                            <option value="3">3 ♥♥♥</option>
+                            <option value="2">2 ♥♥</option>
+                            <option value="1">1 ♥</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-plum mb-1">Comentário fofo</label>
+                    <textarea id="movieNote" rows="2" placeholder="Para ver com muita pipoca e cobertor..." class="w-full px-4 py-2.5 rounded-2xl border-2 border-plum bg-white text-sm focus:outline-none focus:ring-2 focus:ring-berry"></textarea>
+                </div>
+                <button type="submit" class="w-full btn-tactile bg-berry text-white font-bold py-3 rounded-full mt-2 cursor-pointer">Salvar na Lista</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Edição de Dedicatória -->
+    <div id="dedicationModal" class="fixed inset-0 z-50 bg-plum/70 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-cream border-[3px] border-plum rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl relative">
+            <button onclick="closeModal('dedicationModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full border-2 border-plum bg-bubble text-plum font-bold flex items-center justify-center cursor-pointer">×</button>
+            <h3 class="font-serif italic font-bold text-2xl text-plum mb-4">Editar Dedicatória ✎</h3>
+            <textarea id="dedicationInput" rows="4" class="w-full px-4 py-3 rounded-2xl border-2 border-plum bg-white text-sm focus:outline-none focus:ring-2 focus:ring-berry mb-4"></textarea>
+            <button onclick="saveDedication()" class="w-full btn-tactile bg-berry text-white font-bold py-3 rounded-full cursor-pointer">Salvar Mensagem</button>
+        </div>
+    </div>
+
+    <!-- Modal de Compartilhamento em Tempo Real -->
+    <div id="shareModal" class="fixed inset-0 z-50 bg-plum/70 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-cream border-[3px] border-plum rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl relative text-center">
+            <button onclick="closeModal('shareModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full border-2 border-plum bg-bubble text-plum font-bold flex items-center justify-center cursor-pointer">×</button>
+            <h3 class="font-serif italic font-bold text-3xl text-plum mb-2">Compartilhar Cantinho 🔗</h3>
+            <p class="text-sm text-plum/80 mb-5">
+                Tudo o que você ou seu amor adicionarem aqui aparece <strong>automaticamente</strong> para os dois em tempo real!
+            </p>
+            <div class="bg-white border-2 border-plum rounded-2xl p-4 mb-5">
+                <p class="text-xs font-bold uppercase tracking-wider text-plum/60 mb-1">Código do nosso espaço</p>
+                <p id="coupleCodeDisplay" class="font-serif font-bold text-2xl text-berry tracking-wide select-all">carregando...</p>
+            </div>
+            <div class="flex flex-col gap-3">
+                <button onclick="copyShareCode()" class="w-full btn-tactile bg-berry text-white font-bold py-3 rounded-full cursor-pointer">Copiar código para enviar ♥</button>
+                <button onclick="closeModal('shareModal')" class="w-full btn-tactile bg-lilac text-plum font-bold py-2.5 rounded-full cursor-pointer">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast de feedback suave -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-plum text-cream border-2 border-bubble px-6 py-3 rounded-full shadow-xl text-sm font-bold opacity-0 pointer-events-none transition-opacity duration-300">
+        Salvo com sucesso! ♥
+    </div>
+
+    <!-- ================= JAVASCRIPT (Sincronizado em tempo real com Supabase) ================= -->
+    <script type="module">
+        import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+        // 1. SUA URL DO SUPABASE (já preenchida!) e COLE A CHAVE sb_publishable_... abaixo:
+        const SUPABASE_URL = "https://oogwtlttavbbaetgdcaa.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_L8THj_mL_NhxZ75sfcFGXw_M-VNrQjc";
+
+        const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // Código exibido no modal de compartilhamento
+        const coupleCode = "nosso-cantinho";
+
+        // Estado em memória (atualizado em tempo real pelo Supabase)
+        let photos = [];
+        let musicList = [];
+        let movies = [];
+        let movieFilter = 'all';
+
+        const DEFAULT_DEDICATION = '"Cada foto aqui é um abraço congelado no tempo, cada música tem o seu cheiro e cada filme é a desculpa perfeita para ficar juntinho."';
+
+        // Verifica se o usuário já substituiu as chaves
+        function isConfigured() {
+            return (
+                SUPABASE_URL.startsWith("https://") &&
+                !SUPABASE_URL.includes("SEU-PROJETO") &&
+                !SUPABASE_ANON_KEY.includes("COLE_SUA_CHAVE")
+            );
+        }
+
+        // Inicializa carregamento e escutas em tempo real
+        async function initApp() {
+            document.getElementById('coupleCodeDisplay').textContent = window.location.href;
+            document.getElementById('photoDate').valueAsDate = new Date();
+
+            if (!isConfigured()) {
+                renderAll();
+                showToast("Cole sua SUPABASE_URL e SUPABASE_ANON_KEY no código ♥");
+                return;
+            }
+
+            await loadInitialData();
+            startRealtimeListeners();
+        }
+
+        async function loadInitialData() {
+            try {
+                const [settingsRes, photosRes, musicRes, moviesRes] = await Promise.all([
+                    supabase.from('settings').select('*').eq('id', 'main').maybeSingle(),
+                    supabase.from('photos').select('*').order('created_at', { ascending: false }),
+                    supabase.from('music').select('*').order('created_at', { ascending: false }),
+                    supabase.from('movies').select('*').order('created_at', { ascending: false })
+                ]);
+
+                if (settingsRes.data) {
+                    document.getElementById('heroDedication').textContent = settingsRes.data.dedication || DEFAULT_DEDICATION;
+                    if (settingsRes.data.hero_polaroid) {
+                        applyHeroPolaroidImage(settingsRes.data.hero_polaroid);
+                    } else {
+                        clearHeroPolaroidUI();
+                    }
+                }
+
+                photos = photosRes.data || [];
+                musicList = musicRes.data || [];
+                movies = moviesRes.data || [];
+                renderAll();
+            } catch (err) {
+                console.error("Erro ao carregar dados do Supabase:", err);
+                showToast("Erro ao conectar no Supabase.");
+            }
+        }
+
+        function startRealtimeListeners() {
+            supabase
+                .channel('nosso-cantinho-realtime')
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'settings' }, (payload) => {
+                    const data = payload.new;
+                    if (!data) return;
+                    if (data.dedication) {
+                        document.getElementById('heroDedication').textContent = data.dedication;
+                    }
+                    if (data.hero_polaroid) {
+                        applyHeroPolaroidImage(data.hero_polaroid);
+                    } else {
+                        clearHeroPolaroidUI();
+                    }
+                })
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'photos' }, () => {
+                    supabase.from('photos').select('*').order('created_at', { ascending: false }).then(({ data }) => {
+                        photos = data || [];
+                        renderPhotos();
+                    });
+                })
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'music' }, () => {
+                    supabase.from('music').select('*').order('created_at', { ascending: false }).then(({ data }) => {
+                        musicList = data || [];
+                        renderMusic();
+                    });
+                })
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'movies' }, () => {
+                    supabase.from('movies').select('*').order('created_at', { ascending: false }).then(({ data }) => {
+                        movies = data || [];
+                        renderMovies();
+                    });
+                })
+                .subscribe();
+        }
+
+        function renderAll() {
+            renderPhotos();
+            renderMusic();
+            renderMovies();
+        }
+
+        // Inicialização ao carregar o DOM
+        document.addEventListener('DOMContentLoaded', () => {
+            initApp();
+        });
+
+        // Funções da Polaroid interativa do Hero
+        function applyHeroPolaroidImage(dataUrl) {
+            const img = document.getElementById('heroPolaroidImage');
+            const placeholder = document.getElementById('heroPolaroidPlaceholder');
+            const resetBtn = document.getElementById('heroPolaroidResetBtn');
+            const hoverOverlay = document.getElementById('heroPolaroidHover');
+
+            img.src = dataUrl;
+            img.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+            resetBtn.classList.remove('hidden');
+            resetBtn.classList.add('flex');
+            hoverOverlay.classList.add('hidden', 'group-hover:flex');
+        }
+
+        function clearHeroPolaroidUI() {
+            const img = document.getElementById('heroPolaroidImage');
+            const placeholder = document.getElementById('heroPolaroidPlaceholder');
+            const resetBtn = document.getElementById('heroPolaroidResetBtn');
+            const hoverOverlay = document.getElementById('heroPolaroidHover');
+
+            img.src = '';
+            img.classList.add('hidden');
+            placeholder.classList.remove('hidden');
+            resetBtn.classList.add('hidden');
+            resetBtn.classList.remove('flex');
+            hoverOverlay.classList.remove('group-hover:flex');
+            hoverOverlay.classList.add('hidden');
+        }
+
+        // Redimensiona imagem para garantir carregamento rápido
+        function compressImageFile(file, maxSize = 800, quality = 0.78) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (evt) => {
+                    const tempImg = new Image();
+                    tempImg.onload = () => {
+                        let width = tempImg.width;
+                        let height = tempImg.height;
+                        if (width > height && width > maxSize) {
+                            height = Math.round((height * maxSize) / width);
+                            width = maxSize;
+                        } else if (height > maxSize) {
+                            width = Math.round((width * maxSize) / height);
+                            height = maxSize;
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(tempImg, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    tempImg.onerror = reject;
+                    tempImg.src = evt.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handleHeroPolaroidUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            try {
+                const compressedDataUrl = await compressImageFile(file, 700, 0.8);
+                if (!isConfigured()) {
+                    applyHeroPolaroidImage(compressedDataUrl);
+                    showToast('Foto aplicada! Configure o Supabase para sincronizar ♥');
+                    return;
+                }
+                const { error } = await supabase
+                    .from('settings')
+                    .upsert({ id: 'main', hero_polaroid: compressedDataUrl }, { onConflict: 'id' });
+                if (error) throw error;
+                applyHeroPolaroidImage(compressedDataUrl);
+                showToast('Foto da polaroid sincronizada! ♥');
+            } catch (err) {
+                console.error(err);
+                showToast('Não foi possível salvar essa foto. Tente outra.');
+            }
+            event.target.value = '';
+        }
+
+        async function resetHeroPolaroid() {
+            try {
+                if (isConfigured()) {
+                    const { error } = await supabase
+                        .from('settings')
+                        .upsert({ id: 'main', hero_polaroid: '' }, { onConflict: 'id' });
+                    if (error) throw error;
+                }
+                clearHeroPolaroidUI();
+                showToast('Coração padrão restaurado! ♥');
+            } catch (err) {
+                console.error(err);
+                showToast('Erro ao restaurar o coração.');
+            }
+        }
+
+        // Toast notification
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => toast.classList.add('opacity-0'), 2600);
+        }
+
+        // Controle de modais
+        function openModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+        function openMenuModal() { openModal('menuModal'); }
+        function openPhotoModal() { openModal('photoModal'); }
+        function openMusicModal() { openModal('musicModal'); }
+        function openMovieModal() { openModal('movieModal'); }
+        function openShareModal() { openModal('shareModal'); }
+
+        // Copiar link de compartilhamento com fallback compatível com iframe
+        function copyShareCode() {
+            const text = document.getElementById('coupleCodeDisplay').textContent;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Link copiado! Envie para o seu amor ♥');
+            } catch (err) {
+                showToast('Selecione e copie o link manualmente.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Editar dedicatória do Hero
+        function editDedication() {
+            document.getElementById('dedicationInput').value = document.getElementById('heroDedication').textContent.trim();
+            openModal('dedicationModal');
+        }
+        async function saveDedication() {
+            const val = document.getElementById('dedicationInput').value.trim();
+            if (val) {
+                try {
+                    if (isConfigured()) {
+                        const { error } = await supabase
+                            .from('settings')
+                            .upsert({ id: 'main', dedication: val }, { onConflict: 'id' });
+                        if (error) throw error;
+                    }
+                    document.getElementById('heroDedication').textContent = val;
+                    showToast('Dedicatória atualizada para os dois! ♥');
+                } catch (err) {
+                    console.error(err);
+                    showToast('Erro ao salvar dedicatória.');
+                }
+            }
+            closeModal('dedicationModal');
+        }
+
+        // Formatar data YYYY-MM-DD para DD/MM/YYYY
+        function formatDate(dateStr) {
+            if (!dateStr) return '';
+            const [y, m, d] = dateStr.split('-');
+            return `${d}/${m}/${y}`;
+        }
+
+        // ============ FOTOS ============
+        function renderPhotos() {
+            const grid = document.getElementById('photosGrid');
+            if (photos.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white/60 rounded-3xl border-2 border-dashed border-plum/30 text-plum/70">Nenhuma foto ainda. Que tal adicionar a primeira lembrança? 📸</div>`;
+                return;
+            }
+
+            grid.innerHTML = photos.map((p, idx) => {
+                const bgCard = idx % 3 === 1 ? 'bg-lilac/40' : (idx % 3 === 2 ? 'bg-bubble/30' : 'bg-white');
+                return `
+                <article class="retro-card ${bgCard} rounded-3xl p-4 flex flex-col justify-between group relative">
+                    <button onclick="deletePhoto('${p.id}')" title="Remover foto" class="absolute top-6 right-6 z-10 w-8 h-8 rounded-full bg-cream/90 border-2 border-plum text-plum text-xs font-bold flex items-center justify-center opacity-90 hover:bg-berry hover:text-white transition-colors cursor-pointer">
+                        ✕
+                    </button>
+                    <div onclick="openLightbox('${p.id}')" class="cursor-pointer overflow-hidden rounded-2xl border-2 border-plum/20 bg-cream mb-4 aspect-[4/3]">
+                        <img src="${p.url}" alt="${p.caption}" onerror="this.src='https://placehold.co/600x450/dcc4f0/2d1336?text=Nosso+Momento'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div onclick="openLightbox('${p.id}')" class="cursor-pointer">
+                        <p class="font-serif italic font-semibold text-lg text-plum leading-snug mb-2 line-clamp-2">"${p.caption}"</p>
+                        <div class="flex items-center justify-between text-xs font-bold text-plum/70">
+                            <span class="bg-cream border border-plum/20 px-3 py-1 rounded-full">📅 ${formatDate(p.date)}</span>
+                            <span class="text-berry group-hover:underline">Ver maior →</span>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        async function savePhoto(e) {
+            e.preventDefault();
+            const fileInput = document.getElementById('photoFile');
+            const urlInput = document.getElementById('photoUrl').value.trim();
+            const caption = document.getElementById('photoCaption').value.trim();
+            const date = document.getElementById('photoDate').value;
+
+            let finalUrl = urlInput;
+            try {
+                if (fileInput.files && fileInput.files[0]) {
+                    finalUrl = await compressImageFile(fileInput.files[0], 800, 0.78);
+                }
+                if (!finalUrl) {
+                    showToast('Escolha uma foto ou cole um link! ♥');
+                    return;
+                }
+                const newPhoto = {
+                    url: finalUrl,
+                    caption,
+                    date,
+                    created_at: Date.now()
+                };
+                if (isConfigured()) {
+                    const { error } = await supabase.from('photos').insert(newPhoto);
+                    if (error) throw error;
+                } else {
+                    photos.unshift({ id: String(Date.now()), ...newPhoto });
+                    renderPhotos();
+                }
+                document.getElementById('photoForm').reset();
+                document.getElementById('photoDate').valueAsDate = new Date();
+                closeModal('photoModal');
+                showToast('Foto sincronizada com seu amor! 📸');
+            } catch (err) {
+                console.error(err);
+                showToast('Erro ao salvar a foto.');
+            }
+        }
+
+        async function deletePhoto(id) {
+            try {
+                if (isConfigured()) {
+                    const { error } = await supabase.from('photos').delete().eq('id', id);
+                    if (error) throw error;
+                } else {
+                    photos = photos.filter(p => p.id !== id);
+                    renderPhotos();
+                }
+                showToast('Foto removida.');
+            } catch (err) {
+                console.error(err);
+                showToast('Erro ao remover foto.');
+            }
+        }
+
+        function openLightbox(id) {
+            const p = photos.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById('lightboxImg').src = p.url;
+            document.getElementById('lightboxCaption').textContent = `"${p.caption}"`;
+            document.getElementById('lightboxDate').textContent = formatDate(p.date);
+            openModal('lightboxModal');
+        }
+
+        // ============ MÚSICAS ============
+        function getYouTubeMusicUrl(music) {
+            const customLink = (music.link || '').trim();
+            if (customLink && customLink.includes('music.youtube.com')) {
+                return customLink;
+            }
+            const query = encodeURIComponent(`${music.title} ${music.artist}`.trim());
+            return `https://music.youtube.com/search?q=${query}`;
+        }
+
+        function renderMusic() {
+            const list = document.getElementById('musicList');
+            if (musicList.length === 0) {
+                list.innerHTML = `<div class="text-center py-10 bg-cream/10 border-2 border-dashed border-bubble/40 rounded-3xl text-bubble">Nenhuma música dedicada ainda. Adicione a primeira! 🎵</div>`;
+                return;
+            }
+
+            list.innerHTML = musicList.map(m => `
+                <div class="bg-cream text-plum rounded-2xl p-5 border-2 border-bubble flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg hover:-translate-y-1 transition-transform">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-lilac border-2 border-plum flex items-center justify-center text-2xl shrink-0">
+                            🎵
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 class="font-serif italic font-bold text-xl text-plum">${m.title}</h3>
+                                <span class="text-xs font-bold bg-bubble/50 text-plum px-2.5 py-0.5 rounded-full">${m.artist}</span>
+                            </div>
+                            <p class="text-sm text-plum/80 mt-1 italic">"${m.note}"</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                        <a href="${getYouTubeMusicUrl(m)}" target="_blank" rel="noopener noreferrer" class="btn-tactile bg-berry text-white text-xs font-bold px-4 py-2 rounded-full">Ouvir ↗</a>
+                        <button onclick="deleteMusic('${m.id}')" title="Remover música" class="w-8 h-8 rounded-full border-2 border-plum/30 text-plum/60 hover:bg-berry hover:text-white hover:border-plum text-xs font-bold flex items-center justify-center transition-colors cursor-pointer">✕</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function saveMusic(e) {
+            e.preventDefault();
+            try {
+                const newMusic = {
+                    title: document.getElementById('musicTitle').value.trim(),
+                    artist: document.getElementById('musicArtist').value.trim(),
+                    note: document.getElementById('musicNote').value.trim(),
+                    link: document.getElementById('musicLink').value.trim(),
+                    created_at: Date.now()
+                };
+                if (isConfigured()) {
+                    const { error } = await supabase.from('music').insert(newMusic);
+                    if (error) throw error;
+                } else {
+                    musicList.unshift({ id: String(Date.now()), ...newMusic });
+                    renderMusic();
+                }
+                document.getElementById('musicForm').reset();
+                closeModal('musicModal');
+                showToast('Música sincronizada na playlist! 🎵');
+            } catch (err) {
+                console.error(err);
+                showToast('Erro ao salvar música.');
+            }
+        }
+
+        async function deleteMusic(id) {
+            try {
+                if (isConfigured()) {
+                    const { error } = await supabase.from('music').delete().eq('id', id);
+                    if (error) throw error;
+                } else {
+                    musicList = musicList.filter(m => m.id !== id);
+                    renderMusic();
+                }
+                showToast('Música removida.');
+            } catch (err) {
+                console.error(err);
+                showToast('Erro ao remover música.');
+            }
+        }
+
+        // ============ FILMES ============
+        function setMovieFilter(filter) {
+            movieFilter = filter;
+            ['all', 'watchlist', 'watched'].forEach(f => {
+                const btn = document.getElementById(`filter-${f}`);
+                if (f === filter) {
+                    btn.className = 'px-4 py-1.5 rounded-full text-xs font-bold transition-colors bg-plum text-cream cursor-pointer';
+                } else {
+                    btn.className = 'px-4 py-1.5 rounded-full text-xs font-bold transition-colors text-plum hover:bg-lilac/50 cursor-pointer';
+                }
+            });
+            renderMovies();
+        }
+
+        function renderMovies() {
+            const grid = document.getElementById('moviesGrid');
+            const filtered = movies.filter(m => movieFilter === 'all' ? true : m.status === movieFilter);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white/60 rounded-3xl border-2 border-dashed border-plum/30 text-plum/70">Nenhum filme nesta categoria ainda. 🍿</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(m => {
+                const isWatched = m.status === 'watched';
+                const hearts = '♥'.repeat(Number(m.rating) || 5) + '<span class="opacity-25">' + '♥'.repeat(5 - (Number(m.rating) || 5)) + '</span>';
+                return `
+                <article class="retro-card bg-white rounded-3xl p-5 flex flex-col justify-between relative">
+                    <button onclick="deleteMovie('${m.id}')" title="Remover filme" class="absolute top-4 right-4 w-7 h-7 rounded-full border border-plum/30 text-plum/60 hover:bg-berry hover:text-white text-xs font-bold flex items-center justify-center transition-colors cursor-pointer">✕</button>
+                    <div>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="text-xs font-bold bg-lilac/60 text-plum px-3 py-1 rounded-full">${m.genre} • ${m.year}</span>
+                        </div>
+                        <h3 class="font-serif italic font-bold text-2xl text-plum mb-1 pr-6">${m.title}</h3>
+                        <div class="text-berry text-base tracking-widest mb-3" title="Nota">${hearts}</div>
+                        ${m.note ? `<p class="text-sm text-plum/80 italic mb-5">"${m.note}"</p>` : '<div class="mb-4"></div>'}
+                    </div>
+                    <button onclick="toggleMovieStatus('${m.id}')" class="w-full btn-tactile ${isWatched ? 'bg-bubble text-plum' : 'bg-lilac text-plum'} font-bold text-xs py-2.5 rounded-full flex items-center justify-center gap-2 cursor-pointer">
+                        <span>${isWatched ? '✓ Já vimos juntos' : '🍿 Quero assistir'}</span>
+                    </button>
+                </article>`;
+            }).join('');
+        }
+
+        async function saveMovie(e) {
+            e.preventDefault();
+            try {
+                const newMovie = {
+                    title: document.getElementById('movieTitle').value.trim(),
+                    genre: document.getElementById('movieGenre').value.trim(),
+                    year: document.getElementById('movieYear').value.trim(),
+                    status: document.getElementById('movieStatus').value,
+                    rating: Number(document.getElementById('movieRating').value),
+                    note: document.getElementById('movieNote').value.trim(),
+                    created_at: Date.now()
+                };
+                if (isConfigured()) {
+                    const { error } = await supabase.from('movies').insert(newMovie);
+                    if (error) throw error;
+                } else {
+                    movies.unshift({ id: String(Date.now()), ...newMovie });
+                    renderMovies();
+                }
+                document.getElementById('movieForm').reset();
+                closeModal('movieModal');
+                showToast('Filme sincronizado na lista! 🎬');
+            } catch (err) {
+                console.error(err);
+                showToast('Erro ao salvar filme.');
+            }
+        }
+
+        async function toggleMovieStatus(id) {
+            const m = movies.find(item => item.id === id);
+            if (!m) return;
+            const newStatus = m.status === 'watched' ? 'watchlist' : 'watched';
+            try {
+                if (isConfigured()) {
+                    const { error } = await supabase.from('movies').update({ status: newStatus }).eq('id', id);
+                    if (error) throw error;
+                } else {
+                    m.status = newStatus;
+                    renderMovies();
+                }
+                showToast(newStatus === 'watched' ? 'Marcado como "Já vimos"! ♥' : 'Movido para "Quero assistir"! 🍿');
+            } catch (err) {
+                console.error(err);
+                showToast('Erro ao atualizar status.');
+            }
+        }
+
+        async function deleteMovie(id) {
+            try {
+                if (isConfigured()) {
+                    const { error } = await supabase.from('movies').delete().eq('id', id);
+                    if (error) throw error;
+                } else {
+                    movies = movies.filter(m => m.id !== id);
+                    renderMovies();
+                }
+                showToast('Filme removido.');
+            } catch (err) {
+                console.error(err);
+                showToast('Erro ao remover filme.');
+            }
+        }
+
+        // Expõe funções no escopo global para os botões HTML (onclick / onsubmit / onchange)
+        window.openMenuModal = openMenuModal;
+        window.openPhotoModal = openPhotoModal;
+        window.openMusicModal = openMusicModal;
+        window.openMovieModal = openMovieModal;
+        window.openShareModal = openShareModal;
+        window.closeModal = closeModal;
+        window.copyShareCode = copyShareCode;
+        window.editDedication = editDedication;
+        window.saveDedication = saveDedication;
+        window.handleHeroPolaroidUpload = handleHeroPolaroidUpload;
+        window.resetHeroPolaroid = resetHeroPolaroid;
+        window.savePhoto = savePhoto;
+        window.deletePhoto = deletePhoto;
+        window.openLightbox = openLightbox;
+        window.saveMusic = saveMusic;
+        window.deleteMusic = deleteMusic;
+        window.setMovieFilter = setMovieFilter;
+        window.saveMovie = saveMovie;
+        window.toggleMovieStatus = toggleMovieStatus;
+        window.deleteMovie = deleteMovie;
+    </script>
+</body>
+</html>
